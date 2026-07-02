@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PomoAgend • Lüks Zaman Yönetimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --navy: #0A1428;
+            --deep-navy: #050A14;
+            --gold: #D4AF77;
+            --light-gold: #E8D5B7;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #050A14 0%, #0A1428 100%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 119, 0.2);
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #D4AF77;
+            transform: translateY(-2px);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(90deg, #D4AF77, #F5E8C7, #D4AF77);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 2px;
+            background: #D4AF77;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .app-mockup {
+            transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .app-mockup:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 35px 60px -15px rgb(212 175 119 / 0.3);
+        }
+
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 
+                       0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #D4AF77, #E8D5B7);
+            z-index: 50;
+        }
+
+        .testimonial-card {
+            transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .faq-question {
+            transition: all 0.3s ease;
+        }
+        
+        .hero-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 175, 119, 0.15);
+            animation: floatParticle 25s linear infinite;
+        }
+    </style>
+</head>
+<body class="tail-container text-white bg-[#050A14] overflow-x-hidden">
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="scroll-progress w-0"></div>
+
+    <!-- NAVBAR -->
+    <nav class="bg-[#050A14]/80 backdrop-blur-lg border-b border-white/10 fixed w-full z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#D4AF77] to-[#E8D5B7] flex items-center justify-center shadow-inner">
+                        <span class="text-[#050A14] text-3xl leading-none mt-0.5">⏳</span>
+                    </div>
+                    <div>
+                        <span class="heading-font text-3xl tracking-tighter font-semibold gold-gradient">PomoAgend</span>
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#features" onclick="smoothScrollTo('features')" class="nav-link text-white/80 hover:text-[#D4AF77]">Özellikler</a>
+                    <a href="#benefits" onclick="smoothScrollTo('benefits')" class="nav-link text-white/80 hover:text-[#D4AF77]">Avantajlar</a>
+                    <a href="#use-cases" onclick="smoothScrollTo('use-cases')" class="nav-link text-white/80 hover:text-[#D4AF77]">Kullanım</a>
+                    <a href="#testimonials" onclick="smoothScrollTo('testimonials')" class="nav-link text-white/80 hover:text-[#D4AF77]">Yorumlar</a>
+                    <a href="#faq" onclick="smoothScrollTo('faq')" class="nav-link text-white/80 hover:text-[#D4AF77]">SSS</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <button onclick="showDemoModal()" 
+                            class="px-6 py-2.5 text-sm font-semibold border border-[#D4AF77]/30 hover:border-[#D4AF77] rounded-3xl transition-colors flex items-center gap-x-2">
+                        <i class="fa-solid fa-play text-xs"></i>
+                        <span>Demo</span>
+                    </button>
+                    
+                    <button onclick="window.location.href='#download'" 
+                            class="px-8 py-2.5 bg-white text-[#050A14] hover:bg-[#E8D5B7] transition-all font-semibold text-sm rounded-3xl flex items-center gap-x-2 shadow-xl shadow-[#D4AF77]/20">
+                        <span>Hemen Başla</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                    
+                    <!-- Mobile menu -->
+                    <button id="mobile-menu-button"
+                            class="md:hidden w-11 h-11 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#050A14] border-t border-white/10 py-6">
+            <div class="px-8 flex flex-col gap-y-6 text-lg">
+                <a href="#features" onclick="toggleMobileMenu()" class="nav-link">Özellikler</a>
+                <a href="#benefits" onclick="toggleMobileMenu()" class="nav-link">Avantajlar</a>
+                <a href="#use-cases" onclick="toggleMobileMenu()" class="nav-link">Kullanım Alanları</a>
+                <a href="#testimonials" onclick="toggleMobileMenu()" class="nav-link">Müşteri Yorumları</a>
+                <a href="#faq" onclick="toggleMobileMenu()" class="nav-link">Sık Sorulan Sorular</a>
+                
+                <div class="pt-6 border-t border-white/10 flex flex-col gap-y-4">
+                    <button onclick="showDemoModal();toggleMobileMenu()" 
+                            class="w-full py-6 border border-[#D4AF77]/30 text-white rounded-3xl font-medium flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Ücretsiz Demo İzle</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" 
+                            class="w-full py-6 bg-[#D4AF77] text-[#050A14] rounded-3xl font-semibold">
+                        App Store'da İndir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-16">
+        <!-- Background particles -->
+        <div id="particles" class="absolute inset-0"></div>
+        
+        <!-- Subtle grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:80px_80px] opacity-30"></div>
+        
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 pt-20 pb-16 grid md:grid-cols-12 gap-16 items-center relative z-10">
+            <!-- Left content -->
+            <div class="md:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-x-2 bg-white/5 text-[#D4AF77] text-xs font-medium tracking-[1px] px-5 h-7 rounded-3xl border border-[#D4AF77]/30">
+                    <div class="w-2 h-2 bg-[#D4AF77] rounded-full animate-pulse"></div>
+                    YENİ: AI ODAK ASİSTANI
+                </div>
+                
+                <h1 class="heading-font text-6xl md:text-7xl lg:text-8xl leading-none font-semibold tracking-tighter text-white">
+                    ZAMANINIZI<br>GERÇEKTEN<br><span class="gold-gradient">SAHİP OLUN</span>
+                </h1>
+                
+                <p class="max-w-lg text-xl text-white/70 leading-relaxed">
+                    Pomodoro tekniği ile birleşen sofistike ajanda. 
+                    Lüks bir deneyimle odaklanın, üretkenliğinizi zirveye taşıyın.
+                </p>
+                
+                <div class="flex items-center gap-x-4">
+                    <button onclick="document.getElementById('download').scrollIntoView({ behavior: 'smooth' })" 
+                            class="flex-1 md:flex-none px-10 py-6 bg-gradient-to-r from-[#D4AF77] to-[#E8D5B7] text-[#050A14] font-semibold text-lg rounded-3xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-x-3 shadow-2xl shadow-[#D4AF77]/40">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Ücretsiz İndir</span>
+                    </button>
+                    
+                    <button onclick="showDemoModal()" 
+                            class="flex-1 md:flex-none px-8 py-6 border border-white/30 hover:border-white/70 transition-all font-medium rounded-3xl flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-circle-play text-[#D4AF77]"></i>
+                        <span class="hidden sm:inline">Nasıl Çalışır?</span>
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-8 pt-4">
+                    <div class="flex items-center">
+                        <div class="flex -space-x-4">
+                            <div class="w-7 h-7 bg-[#3B6A8C] rounded-2xl border-2 border-[#050A14] flex items-center justify-center text-[10px]">👔</div>
+                            <div class="w-7 h-7 bg-[#9C6644] rounded-2xl border-2 border-[#050A14] flex items-center justify-center text-[10px]">🎓</div>
+                            <div class="w-7 h-7 bg-[#6B4E9E] rounded-2xl border-2 border-[#050A14] flex items-center justify-center text-[10px]">💼</div>
+                        </div>
+                    </div>
+                    <div class="text-xs leading-tight">
+                        <div class="text-white/60">10.000+</div>
+                        <div class="text-[#D4AF77] font-medium">Profesyonel ve öğrenci</div>
+                    </div>
+                    
+                    <div class="h-9 w-px bg-white/10"></div>
+                    
+                    <div class="flex items-center gap-x-1 text-amber-300">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span class="ml-2 text-white/70 text-sm">4.98</span>
+                    </div>
+                </div>
+                
+                <!-- App store badges -->
+                <div class="flex items-center gap-x-4 pt-8">
+                    <a href="#" onclick="fakeDownload('appstore')" 
+                       class="flex items-center gap-x-3 border border-white/30 hover:border-[#D4AF77] transition-colors px-5 py-3 rounded-3xl">
+                        <i class="fa-brands fa-apple text-4xl"></i>
+                        <div class="text-left">
+                            <div class="text-[10px] text-white/60 tracking-wider">İndir</div>
+                            <div class="text-sm font-medium -mt-0.5">App Store</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" onclick="fakeDownload('playstore')" 
+                       class="flex items-center gap-x-3 border border-white/30 hover:border-[#D4AF77] transition-colors px-5 py-3 rounded-3xl">
+                        <i class="fa-brands fa-google-play text-4xl"></i>
+                        <div class="text-left">
+                            <div class="text-[10px] text-white/60 tracking-wider">İndir</div>
+                            <div class="text-sm font-medium -mt-0.5">Google Play</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Right visual -->
+            <div class="md:col-span-5 relative flex justify-center">
+                <div class="relative">
+                    <!-- Glow -->
+                    <div class="absolute -inset-20 bg-[#D4AF77] opacity-10 blur-[80px] rounded-[4rem]"></div>
+                    
+                    <!-- Phone mockup -->
+                    <div class="app-mockup relative bg-[#050A14] rounded-[3.5rem] p-3 shadow-2xl border border-[#D4AF77]/30 w-[280px] md:w-[310px]">
+                        <div class="bg-black rounded-[2.5rem] overflow-hidden border border-[#222] relative">
+                            <!-- Status bar -->
+                            <div class="h-11 bg-black flex items-end justify-between px-6 text-[10px]">
+                                <div class="text-white/70">9:41</div>
+                                <div class="flex items-center gap-x-4 text-white/70">
+                                    <i class="fa-solid fa-signal"></i>
+                                    <i class="fa-solid fa-wifi"></i>
+                                    <i class="fa-solid fa-battery-three-quarters"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- App header -->
+                            <div class="px-6 pt-6 pb-4 bg-gradient-to-b from-[#0F1C38] to-transparent">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-x-2">
+                                        <div class="text-[#D4AF77]">
+                                            <i class="fa-solid fa-hourglass-half text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-lg font-semibold heading-font tracking-tight">PomoAgend</div>
+                                            <div class="text-[10px] text-white/50 -mt-1">Focus • Achieve • Repeat</div>
+                                        </div>
+                                    </div>
+                                    <div class="px-4 py-1 bg-white/10 text-xs rounded-3xl font-medium flex items-center gap-x-1">
+                                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                                        <span>ODAK</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Timer -->
+                            <div class="px-8 py-8 bg-[#111827]">
+                                <div class="text-center">
+                                    <div id="mock-timer" 
+                                         class="heading-font text-7xl font-light tabular-nums text-white tracking-tighter mb-1">25:00</div>
+                                    <div class="uppercase text-xs tracking-[2px] text-[#D4AF77] font-medium">Pomodoro #3</div>
+                                </div>
+                                
+                                <!-- Progress ring -->
+                                <div class="relative w-44 h-44 mx-auto mt-8">
+                                    <svg class="w-44 h-44 -rotate-12" viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="52" fill="none" stroke="#222" stroke-width="9"></circle>
+                                        <circle id="mock-progress" 
+                                                cx="60" cy="60" r="52" 
+                                                fill="none" 
+                                                stroke="#D4AF77" 
+                                                stroke-width="9"
+                                                stroke-dasharray="327"
+                                                stroke-dashoffset="82"
+                                                stroke-linecap="round"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                        <div class="text-xs text-white/60">Kalan süre</div>
+                                        <div onclick="animateMockTimer()" 
+                                             class="cursor-pointer mt-3 bg-[#D4AF77] text-[#050A14] w-9 h-9 rounded-2xl flex items-center justify-center text-xl shadow-inner">
+                                            <i class="fa-solid fa-play"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Today's agenda -->
+                            <div class="p-6 bg-[#0A1428]">
+                                <div class="flex justify-between text-xs mb-4 px-1">
+                                    <div class="font-medium text-white/80">BUGÜNÜN AJANDASI</div>
+                                    <div class="text-[#D4AF77] text-[10px]">4/7</div>
+                                </div>
+                                
+                                <div class="space-y-3">
+                                    <div class="glass rounded-2xl p-3 flex gap-3 items-center">
+                                        <div class="text-emerald-400">
+                                            <i class="fa-solid fa-check-circle"></i>
+                                        </div>
+                                        <div class="flex-1 text-sm">Stratejik toplantı hazırlığı</div>
+                                        <div class="text-xs bg-white/10 px-3 py-1 rounded-xl">10:30</div>
+                                    </div>
+                                    <div class="glass rounded-2xl p-3 flex gap-3 items-center opacity-60">
+                                        <div class="text-amber-400">
+                                            <i class="fa-solid fa-circle"></i>
+                                        </div>
+                                        <div class="flex-1 text-sm">Müşteri sunumu</div>
+                                        <div class="text-xs bg-white/10 px-3 py-1 rounded-xl">14:00</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Bottom nav -->
+                            <div class="h-16 bg-black flex items-center justify-around text-2xl text-white/40">
+                                <i class="fa-solid fa-house"></i>
+                                <i class="fa-solid fa-chart-line text-[#D4AF77]"></i>
+                                <i class="fa-solid fa-list-check"></i>
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating badge -->
+                    <div class="absolute -top-6 -right-6 glass rounded-3xl px-5 py-4 shadow-2xl flex items-center gap-x-3">
+                        <div class="text-4xl">🏆</div>
+                        <div>
+                            <div class="text-xs font-medium text-white">Bu hafta</div>
+                            <div class="text-[#D4AF77] font-semibold text-xl heading-font">42 saat</div>
+                            <div class="text-[10px] text-white/50">odak modu</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trust seal -->
+                    <div onclick="showToast('Apple Design Award 2024 Finalisti')" 
+                         class="absolute -bottom-5 left-8 bg-black border border-[#D4AF77]/40 rounded-2xl px-4 py-2 text-xs flex items-center gap-x-2 cursor-pointer">
+                        <i class="fa-solid fa-award text-[#D4AF77]"></i>
+                        <span class="font-medium">Ödüllü</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-12 left-1/2 hidden md:flex flex-col items-center gap-y-2">
+            <div class="text-[#D4AF77] text-xs tracking-widest font-medium">SCROLL TO EXPLORE</div>
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-[#D4AF77]/60 to-transparent"></div>
+        </div>
+        
+        <!-- Bottom fade -->
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#050A14] to-transparent"></div>
+    </header>
+
+    <!-- CLIENT LOGOS -->
+    <div class="bg-[#050A14] border-t border-b border-white/5 py-8">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex flex-wrap justify-center items-center gap-x-12 md:gap-x-20 opacity-30 grayscale">
+                <div class="text-xl font-light heading-font">McKinsey</div>
+                <div class="text-3xl font-light">•</div>
+                <div class="text-xl font-light heading-font">Harvard</div>
+                <div class="text-3xl font-light">•</div>
+                <div class="text-xl font-light heading-font">Stripe</div>
+                <div class="text-3xl font-light">•</div>
+                <div class="text-xl font-light heading-font">Notion</div>
+                <div class="text-3xl font-light">•</div>
+                <div class="text-xl font-light heading-font">IDEO</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features" class="max-w-screen-2xl mx-auto px-8 py-28">
+        <div class="flex flex-col items-center text-center mb-16">
+            <span class="px-5 py-2 bg-white/5 text-xs rounded-3xl border border-[#D4AF77]/30 text-[#D4AF77]">PREMIUM ÖZELLİKLER</span>
+            <h2 class="heading-font text-5xl font-semibold mt-5 tracking-tighter">Zamanınızı yeniden tanımlayın</h2>
+            <p class="text-white/60 max-w-md mt-4">Sadece bir zamanlayıcı değil, tam bir performans ekosistemi.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="feature-card glass rounded-3xl p-8 h-full">
+                <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-amber-300 to-yellow-600 flex items-center justify-center mb-8">
+                    <i class="fa-solid fa-hourglass text-3xl text-[#050A14]"></i>
+                </div>
+                <div class="heading-font text-3xl font-medium mb-3">Akıllı Pomodoro</div>
+                <p class="text-white/70 text-[15.2px] leading-relaxed">
+                    AI destekli odak süreleri. Çalışma ritminizi analiz eder ve size en uygun zaman aralıklarını önerir.
+                </p>
+                <div class="mt-auto pt-12 flex items-center text-xs gap-x-5 text-[#D4AF77]">
+                    <div class="flex-1 h-px bg-white/10"></div>
+                    <div>25 • 5 • 15</div>
+                    <div class="flex-1 h-px bg-white/10"></div>
+                </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="feature-card glass rounded-3xl p-8 h-full relative">
+                <div class="absolute top-8 right-8 text-xs font-mono bg-black/60 px-3 py-1 rounded-2xl text-emerald-400">LIVE</div>
+                
+                <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-sky-300 to-cyan-600 flex items-center justify-center mb-8">
+                    <i class="fa-solid fa-brain text-3xl text-[#050A14]"></i>
+                </div>
+                <div class="heading-font text-3xl font-medium mb-3">Derin Odak Modu</div>
+                <p class="text-white/70 text-[15.2px] leading-relaxed">
+                    Dikkat dağıtıcıları engeller, ambient sesler ekler ve zihinsel akışınızı korur. 
+                </p>
+                
+                <div class="mt-16 flex gap-2">
+                    <div class="text-[10px] px-4 py-2 bg-white/10 rounded-3xl">🌊 Okyanus</div>
+                    <div class="text-[10px] px-4 py-2 bg-white/10 rounded-3xl">🔥 Şömine</div>
+                </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="feature-card glass rounded-3xl p-8 h-full">
+                <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-violet-300 to-purple-600 flex items-center justify-center mb-8">
+                    <i class="fa-solid fa-chart-pie text-3xl text-[#050A14]"></i>
+                </div>
+                <div class="heading-font text-3xl font-medium mb-3">Zaman İçgörüleri</div>
+                <p class="text-white/70 text-[15.2px] leading-relaxed">
+                    Haftalık, aylık raporlar. Hangi saatlerde en verimli olduğunuzu, hangi projelerde zaman kaybettiğinizi öğrenin.
+                </p>
+                <div class="bg-[#111827] h-40 rounded-3xl mt-10 flex items-end p-4 gap-1">
+                    <div class="flex-1 h-[30%] bg-[#D4AF77]/30 rounded"></div>
+                    <div class="flex-1 h-[65%] bg-[#D4AF77]/60 rounded"></div>
+                    <div class="flex-1 h-[90%] bg-[#D4AF77] rounded"></div>
+                    <div class="flex-1 h-[45%] bg-[#D4AF77]/50 rounded"></div>
+                    <div class="flex-1 h-[75%] bg-[#D4AF77]/80 rounded"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Second row -->
+        <div class="grid md:grid-cols-12 gap-8 mt-8">
+            <div class="md:col-span-5 glass rounded-3xl p-10 flex flex-col">
+                <i class="fa-solid fa-calendar-day text-6xl text-[#D4AF77]/70 mb-auto"></i>
+                <div>
+                    <div class="uppercase text-xs mb-2 text-white/40">Takvim Entegrasyonu</div>
+                    <div class="heading-font text-4xl leading-none">Google, Outlook ve Apple Calendar ile anında senkronizasyon</div>
+                    <button onclick="showToast('Entegrasyonlar yakında aktif!')" 
+                            class="mt-8 text-xs border border-white/30 hover:bg-white/5 px-7 h-9 rounded-3xl transition-colors">
+                        BAĞLANTILARI GÖR
+                    </button>
+                </div>
+            </div>
+            
+            <div class="md:col-span-7 glass rounded-3xl p-10">
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <div class="text-emerald-400 text-sm font-medium mb-6 flex items-center gap-x-2">
+                            <span class="block w-3 h-px bg-emerald-400"></span>
+                            ŞİMDİ AKTİF
+                        </div>
+                        <div class="space-y-8">
+                            <div class="flex gap-6">
+                                <div class="font-mono text-6xl font-light text-white/30">01</div>
+                                <div>
+                                    <div class="font-semibold">Yapılacaklar listesi</div>
+                                    <div class="text-sm text-white/60">Otomatik olarak pomodoro'lara bölünür</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="font-mono text-6xl font-light text-white/30">02</div>
+                                <div>
+                                    <div class="font-semibold">Enerji seviyesi takibi</div>
+                                    <div class="text-sm text-white/60">Gün boyunca odak seviyelerinizi not alın</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-l border-white/10 pl-8">
+                        <div class="uppercase text-xs text-[#D4AF77]">GÜNLÜK HEDEF</div>
+                        <div class="mt-3 text-8xl font-light heading-font text-[#D4AF77] tabular-nums" id="daily-target">7</div>
+                        <div class="text-sm">pomodoro tamamlandı</div>
+                        
+                        <div class="mt-16">
+                            <div class="h-2 bg-white/10 rounded-3xl overflow-hidden">
+                                <div class="h-2 w-[65%] bg-gradient-to-r from-[#D4AF77] to-amber-300 rounded-3xl"></div>
+                            </div>
+                            <div class="flex justify-between text-xs mt-3 text-white/60">
+                                <div>HEDEF: 11</div>
+                                <div class="text-emerald-400">+%18 BU HAFTA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" class="bg-black py-24 relative">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-28">
+                        <span class="text-xs px-4 py-2 border border-amber-300 text-amber-300 rounded-3xl">NEDEN POMOAGEND?</span>
+                        <h2 class="heading-font text-6xl font-medium leading-none tracking-tighter mt-6">
+                            Profesyonellerin ve öğrencilerin favorisi
+                        </h2>
+                        <p class="mt-6 text-white/70 max-w-xs">
+                            Her seviyeden insan için tasarlanmış, ancak sadece en iyiler için optimize edilmiş.
+                        </p>
+                        
+                        <div class="mt-12 flex items-center gap-x-4">
+                            <div class="flex items-center text-xs">
+                                <div class="bg-emerald-400 text-black font-bold w-6 h-6 rounded-2xl flex items-center justify-center text-lg leading-none">★</div>
+                            </div>
+                            <div class="text-xs leading-tight">
+                                <div class="font-medium">APPLE DESIGN AWARD</div>
+                                <div class="text-white/40">2024 Finalisti</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7 space-y-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div class="bg-[#111827] rounded-3xl p-8">
+                            <div class="flex justify-between">
+                                <div>
+                                    <span class="block text-[#D4AF77] text-xs font-medium">YÖNETİCİLER İÇİN</span>
+                                    <span class="block text-4xl heading-font mt-2">Toplantılar</span>
+                                </div>
+                                <i class="fa-solid fa-users text-6xl text-white/10"></i>
+                            </div>
+                            <ul class="mt-12 space-y-6 text-sm">
+                                <li class="flex items-start gap-x-3">
+                                    <span class="text-emerald-400 text-xl leading-none mt-px">•</span>
+                                    <span>Toplantı sonrası 15 dakikalık odak blokları</span>
+                                </li>
+                                <li class="flex items-start gap-x-3">
+                                    <span class="text-emerald-400 text-xl leading-none mt-px">•</span>
+                                    <span>Proje ilerleme takibi</span>
+                                </li>
+                                <li class="flex items-start gap-x-3">
+                                    <span class="text-emerald-400 text-xl leading-none mt-px">•</span>
+                                    <span>Ekip üyeleriyle senkronize çalışma</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-[#111827] rounded-3xl p-8">
+                            <div class="flex justify-between">
+                                <div>
+                                    <span class="block text-[#D4AF77] text-xs font-medium">ÖĞRENCİLER İÇİN</span>
+                                    <span class="block text-4xl heading-font mt-2">Sınavlar</span>
+                                </div>
+                                <i class="fa-solid fa-graduation-cap text-6xl text-white/10"></i>
+                            </div>
+                            <ul class="mt-12 space-y-6 text-sm">
+                                <li class="flex items-start gap-x-3">
+                                    <span class="text-emerald-400 text-xl leading-none mt-px">•</span>
+                                    <span>Dikkat aralıklarına göre ders planlama</span>
+                                </li>
+                                <li class="flex items-start gap-x-3">
+                                    <span class="text-emerald-400 text-xl leading-none mt-px">•</span>
+                                    <span>Revizyon seansları</span>
+                                </li>
+                                <li class="flex items-start gap-x-3">
+                                    <span class="text-emerald-400 text-xl leading-none mt-px">•</span>
+                                    <span>Verimli çalışma rutini</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-[#1A2538] to-[#0C1625] border border-[#D4AF77]/20 rounded-3xl p-10 flex items-center gap-8">
+                        <div class="flex-1">
+                            <div class="uppercase text-xs tracking-wider text-white/60">SONUÇLAR</div>
+                            <div class="text-5xl heading-font font-light text-[#D4AF77] mt-3">+340%</div>
+                            <div class="text-white/70">ortalama odaklanma süresi artışı</div>
+                            <div class="mt-8 text-xs flex items-center gap-x-8">
+                                <div class="flex items-center gap-x-2">
+                                    <div class="rounded bg-emerald-400 w-3 h-3"></div>
+                                    <div>Öğrenciler</div>
+                                </div>
+                                <div class="flex items-center gap-x-2">
+                                    <div class="rounded bg-amber-400 w-3 h-3"></div>
+                                    <div>Yöneticiler</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 text-xs space-y-5 border-l border-white/10 pl-8">
+                            <div class="flex justify-between">
+                                <span class="text-white/70">Ortalama odak</span>
+                                <span class="font-medium">2 saat 40 dk</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-white/70">Tamamlanan görevler</span>
+                                <span class="font-medium text-emerald-400">92%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-white/70">Stres seviyesi</span>
+                                <span class="font-medium text-amber-400">-47%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APP SCREENSHOTS -->
+    <div class="max-w-screen-2xl mx-auto px-8 py-20 bg-[#050A14]">
+        <div class="text-center mb-12">
+            <span class="inline-flex items-center gap-x-2 text-xs text-white/50">
+                <span class="h-px w-6 bg-white/30"></span>
+                UYGULAMA İÇİ GÖRÜNTÜLER
+                <span class="h-px w-6 bg-white/30"></span>
+            </span>
+        </div>
+        
+        <div class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide">
+            <div class="min-w-[260px] snap-center bg-[#111827] rounded-3xl overflow-hidden border border-white/10">
+                <img src="https://picsum.photos/id/1015/600/800" alt="PomoAgend dashboard" 
+                     class="w-full h-auto object-cover">
+                <div class="p-6">
+                    <div class="text-xs text-[#D4AF77]">DASHBOARD</div>
+                    <div class="font-medium">Haftalık odak özeti</div>
+                </div>
+            </div>
+            <div class="min-w-[260px] snap-center bg-[#111827] rounded-3xl overflow-hidden border border-white/10">
+                <img src="https://picsum.photos/id/160/600/800" alt="PomoAgend focus" 
+                     class="w-full h-auto object-cover">
+                <div class="p-6">
+                    <div class="text-xs text-[#D4AF77]">FOCUS MODE</div>
+                    <div class="font-medium">Tam ekran odak deneyimi</div>
+                </div>
+            </div>
+            <div class="min-w-[260px] snap-center bg-[#111827] rounded-3xl overflow-hidden border border-white/10">
+                <img src="https://picsum.photos/id/201/600/800" alt="PomoAgend insights" 
+                     class="w-full h-auto object-cover">
+                <div class="p-6">
+                    <div class="text-xs text-[#D4AF77]">INSIGHTS</div>
+                    <div class="font-medium">Zaman harcama analizi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USE CASES -->
+    <section id="use-cases" class="max-w-screen-2xl mx-auto px-8 py-28 border-t border-white/5">
+        <div class="flex flex-col md:flex-row gap-20">
+            <div class="md:w-5/12">
+                <div class="max-w-xs">
+                    <span class="text-xs font-semibold text-amber-200">HERKES İÇİN</span>
+                    <h2 class="heading-font text-5xl font-medium leading-none tracking-tighter mt-3">Hayatınızın her alanında</h2>
+                    <p class="mt-8 text-white/60">
+                        İster CEO olun, ister üniversite öğrencisi. PomoAgend sizin çalışma stilinize uyum sağlar.
+                    </p>
+                    
+                    <div class="mt-16 text-xs flex flex-col gap-y-6">
+                        <div onclick="selectUseCase(0)" class="use-case-tab flex gap-x-4 items-center cursor-pointer active-tab">
+                            <div class="font-mono text-4xl text-white/10">01</div>
+                            <div>
+                                <div class="font-semibold text-white">Yöneticiler ve girişimciler</div>
+                                <div class="text-white/60 text-sm">Zamanı en değerli varlığınız olarak yönetin</div>
+                            </div>
+                        </div>
+                        <div onclick="selectUseCase(1)" class="use-case-tab flex gap-x-4 items-center cursor-pointer">
+                            <div class="font-mono text-4xl text-white/10">02</div>
+                            <div>
+                                <div class="font-semibold text-white">Öğrenciler ve akademisyenler</div>
+                                <div class="text-white/60 text-sm">Bilgiyi daha hızlı içselleştirin</div>
+                            </div>
+                        </div>
+                        <div onclick="selectUseCase(2)" class="use-case-tab flex gap-x-4 items-center cursor-pointer">
+                            <div class="font-mono text-4xl text-white/10">03</div>
+                            <div>
+                                <div class="font-semibold text-white">Yaratıcı profesyoneller</div>
+                                <div class="text-white/60 text-sm">Yaratıcılığınızı kesintisiz tutun</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dynamic use case visual -->
+            <div id="use-case-visual" class="flex-1 glass rounded-3xl p-8 md:p-12 min-h-[420px] flex flex-col">
+                <div id="use-case-icon" class="text-7xl mb-6">💼</div>
+                <div id="use-case-title" class="heading-font text-4xl font-medium">Yöneticiler ve Girişimciler</div>
+                <div id="use-case-subtitle" class="text-white/70 mt-1">Zamanı en verimli şekilde kullanın</div>
+                
+                <div class="mt-auto">
+                    <div class="border border-dashed border-white/30 rounded-3xl p-6 text-sm">
+                        <div class="flex items-center justify-between mb-6 text-xs">
+                            <div class="flex items-center gap-x-2">
+                                <i class="fa-solid fa-clock text-[#D4AF77]"></i>
+                                <span class="font-medium">Bugün</span>
+                            </div>
+                            <div class="text-white/50">4 pomodoro tamamlandı</div>
+                        </div>
+                        
+                        <div id="use-case-list" class="space-y-4 text-xs">
+                            <!-- populated by JS -->
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="showToast('Bu kullanım senaryosu için demo indirildi.')"
+                        class="mt-10 text-xs w-fit border border-[#D4AF77] hover:bg-[#D4AF77] hover:text-[#050A14] transition-all px-8 py-4 rounded-3xl">
+                    BU SENARYO İÇİN ÖZEL REHBER İNDİR
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-28 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex justify-between items-baseline mb-12">
+                <div>
+                    <span class="uppercase text-xs text-white/50">Gerçek hikayeler</span>
+                    <h2 class="heading-font text-5xl font-medium">İnsanlar ne diyor?</h2>
+                </div>
+                <a href="#" onclick="showToast('Tüm yorumlar yakında...')" 
+                   class="hidden md:flex items-center gap-x-2 text-xs text-[#D4AF77]">
+                    TÜMÜNÜ OKU 
+                    <span class="text-lg leading-none">→</span>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card glass p-8 rounded-3xl">
+                    <div class="flex gap-x-1 text-amber-300 text-lg mb-6">
+                        ★★★★☆
+                    </div>
+                    <p class="italic text-white/80 text-[15px] leading-relaxed">
+                        “PomoAgend hayatımı değiştirdi. Artık her günün sonunda ne kadar verimli olduğumu tam olarak biliyorum. 
+                        Şirketimdeki tüm ekip üyelerim için zorunlu kıldım.”
+                    </p>
+                    <div class="mt-12 flex items-center gap-x-4">
+                        <div class="w-9 h-9 bg-purple-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium text-sm">Emre Karahan</div>
+                            <div class="text-xs text-white/50">Kurucu Ortak, FinTechCo</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card glass p-8 rounded-3xl">
+                    <div class="flex gap-x-1 text-amber-300 text-lg mb-6">
+                        ★★★★★
+                    </div>
+                    <p class="italic text-white/80 text-[15px] leading-relaxed">
+                        “Üniversite sınavına hazırlanırken odaklanmakta çok zorlanıyordum. PomoAgend ile günde 6 saat verimli çalışmaya başladım. 
+                        Puanım %30 arttı.”
+                    </p>
+                    <div class="mt-12 flex items-center gap-x-4">
+                        <div class="w-9 h-9 bg-blue-200 rounded-2xl flex items-center justify-center text-xs">ZE</div>
+                        <div>
+                            <div class="font-medium text-sm">Zeynep Erdem</div>
+                            <div class="text-xs text-white/50">Tıp Fakültesi Öğrencisi</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card glass p-8 rounded-3xl">
+                    <div class="flex gap-x-1 text-amber-300 text-lg mb-6">
+                        ★★★★☆
+                    </div>
+                    <p class="italic text-white/80 text-[15px] leading-relaxed">
+                        “Yazılım mühendisi olarak derin çalışma seansları çok kritik. PomoAgend'in ambient sesleri ve istatistikleri 
+                        beni daha üretken bir geliştirici yaptı.”
+                    </p>
+                    <div class="mt-12 flex items-center gap-x-4">
+                        <div class="w-9 h-9 bg-orange-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium text-sm">Can Demir</div>
+                            <div class="text-xs text-white/50">Senior Software Engineer @Trendyol</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div id="download" class="max-w-screen-2xl mx-auto px-8 py-20">
+        <div class="glass rounded-3xl py-16 px-16 flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1">
+                <div class="inline-flex items-center px-5 h-8 bg-black rounded-3xl text-xs font-medium text-[#D4AF77]">
+                    <i class="fa-solid fa-gift mr-2"></i>
+                    İLK 3 AY ÜCRETSİZ
+                </div>
+                <h2 class="heading-font text-6xl leading-none font-medium mt-6">Bugün başlayın,<br>yarın farkı görün.</h2>
+                <p class="max-w-xs mt-6 text-white/70">
+                    Premium üyelikle sınırsız pomodoro, gelişmiş raporlama ve AI asistanı elde edin.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 mt-10">
+                    <button onclick="fakeDownload('appstore')" 
+                            class="flex items-center gap-x-4 bg-white text-black px-7 py-5 rounded-3xl font-medium shadow-inner">
+                        <i class="fa-brands fa-apple text-4xl"></i>
+                        <div class="text-left text-xs">
+                            <div class="font-light">Download on the</div>
+                            <div class="font-semibold -mt-px">App Store</div>
+                        </div>
+                    </button>
+                    
+                    <button onclick="fakeDownload('playstore')" 
+                            class="flex items-center gap-x-4 border border-white/30 px-7 py-5 rounded-3xl font-medium">
+                        <i class="fa-brands fa-google-play text-4xl"></i>
+                        <div class="text-left text-xs">
+                            <div class="font-light">GET IT ON</div>
+                            <div class="font-semibold -mt-px">Google Play</div>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="text-xs text-white/40 mt-8">Veya <span onclick="showDemoModal()" class="underline cursor-pointer">web versiyonunu</span> deneyin →</div>
+            </div>
+            
+            <div class="flex-1 relative">
+                <div class="bg-[#0A1428] rounded-3xl shadow-2xl p-2">
+                    <div class="bg-[#111827] rounded-3xl py-8 px-8 text-center">
+                        <div class="mx-auto w-24 h-24 bg-gradient-to-br from-[#D4AF77] via-amber-200 to-[#D4AF77] rounded-full flex items-center justify-center mb-6 shadow-inner">
+                            <span class="text-6xl">⏱️</span>
+                        </div>
+                        <div class="uppercase text-[#D4AF77] text-xs tracking-widest">Üyelik</div>
+                        <div class="text-6xl heading-font font-light text-white mt-1 mb-1">₺49</div>
+                        <div class="text-xs text-white/60">aylık • iptal her zaman mümkün</div>
+                        
+                        <ul class="text-left mx-auto max-w-[210px] mt-12 space-y-5 text-sm">
+                            <li class="flex items-center gap-x-4">
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <span>Sınırsız Pomodoro</span>
+                            </li>
+                            <li class="flex items-center gap-x-4">
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <span>AI Odak Koçu</span>
+                            </li>
+                            <li class="flex items-center gap-x-4">
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <span>Özel temalar ve sesler</span>
+                            </li>
+                            <li class="flex items-center gap-x-4">
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <span>Öncelikli destek</span>
+                            </li>
+                        </ul>
+                        
+                        <button onclick="completePurchase()" 
+                                class="mt-14 w-full py-6 bg-white text-[#050A14] font-semibold rounded-3xl active:scale-95 transition-transform">
+                            PREMİUM'A YÜKSEL
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-screen-2xl mx-auto px-8 py-24 bg-[#050A14]">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="heading-font text-center text-5xl font-medium mb-16">Sıkça Sorulan Sorular</h2>
+            
+            <div class="space-y-2" id="faq-container">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-white/10 pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8 grid grid-cols-2 md:grid-cols-5 gap-y-14">
+            <div class="col-span-2 md:col-span-1">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-[#D4AF77] to-amber-200 rounded-2xl flex items-center justify-center text-[#050A14] text-4xl">⏳</div>
+                    <span class="heading-font text-3xl tracking-tighter font-semibold gold-gradient">PomoAgend</span>
+                </div>
+                <div class="text-xs text-white/40 mt-6 leading-loose">
+                    © 2025 PomoAgend Inc.<br>
+                    İstanbul, Türkiye
+                </div>
+            </div>
+            
+            <div>
+                <div class="text-xs font-medium mb-5 text-white/60">ÜRÜN</div>
+                <div class="flex flex-col gap-y-3 text-sm">
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Özellikler</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Fiyatlandırma</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Roadmap</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Blog</a>
+                </div>
+            </div>
+            
+            <div>
+                <div class="text-xs font-medium mb-5 text-white/60">ŞİRKET</div>
+                <div class="flex flex-col gap-y-3 text-sm">
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Hakkımızda</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Kariyer</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Basın</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">İletişim</a>
+                </div>
+            </div>
+            
+            <div>
+                <div class="text-xs font-medium mb-5 text-white/60">DESTEK</div>
+                <div class="flex flex-col gap-y-3 text-sm">
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Yardım Merkezi</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Topluluk</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">Güvenlik</a>
+                    <a href="#" class="hover:text-[#D4AF77] transition-colors">İletişim</a>
+                </div>
+            </div>
+            
+            <div class="col-span-2 md:col-span-1">
+                <div class="text-xs font-medium mb-5 text-white/60">HABER BÜLTENİ</div>
+                <div class="text-xs text-white/70">Haftalık odak ipuçları ve yeni özellik duyuruları alın.</div>
+                <div class="mt-6 relative">
+                    <input id="newsletter-input" 
+                           type="text" 
+                           placeholder="E-posta adresiniz" 
+                           class="bg-white/5 border border-white/30 focus:border-[#D4AF77] w-full h-12 rounded-3xl px-6 text-sm outline-none">
+                    <button onclick="subscribeNewsletter()" 
+                            class="absolute right-2 top-1/2 -translate-y-1/2 bg-[#D4AF77] text-black text-xs font-semibold px-6 h-9 rounded-3xl">
+                        KATIL
+                    </button>
+                </div>
+                <div class="flex gap-x-6 mt-10 text-lg">
+                    <i onclick="showToast('Twitter hesabı açıldı (demo)')" class="fa-brands fa-x-twitter cursor-pointer"></i>
+                    <i onclick="showToast('Instagram hesabı açıldı (demo)')" class="fa-brands fa-instagram cursor-pointer"></i>
+                    <i onclick="showToast('LinkedIn hesabı açıldı (demo)')" class="fa-brands fa-linkedin cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-[10px] text-white/30 flex justify-center items-center gap-x-8 mt-20 pb-8">
+            <div>Gizlilik</div>
+            <div>Kullanım Koşulları</div>
+            <div class="flex-1 h-px bg-white/10 max-w-[120px]"></div>
+            <div class="flex items-center gap-x-5">
+                <div class="px-3 py-1 border border-white/30 rounded">TR</div>
+                <div class="px-3 py-1 text-white/30">EN</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DEMO MODAL -->
+    <div onclick="if(event.target.id === 'demo-modal') hideDemoModal()" id="demo-modal" 
+         class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="max-w-lg w-full mx-4 bg-[#0A1428] rounded-3xl overflow-hidden">
+            
+            <!-- Modal header -->
+            <div class="px-8 pt-8 pb-4 flex items-center justify-between border-b border-white/10">
+                <div class="flex items-center gap-x-3">
+                    <i class="fa-solid fa-play-circle text-[#D4AF77] text-3xl"></i>
+                    <div class="heading-font text-2xl">PomoAgend Demo</div>
+                </div>
+                <button onclick="hideDemoModal()" 
+                        class="w-9 h-9 flex items-center justify-center text-3xl leading-none text-white/30 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8">
+                <div class="aspect-video bg-black rounded-2xl flex items-center justify-center relative overflow-hidden">
+                    <!-- Fake video player -->
+                    <div class="text-center">
+                        <div onclick="playFakeVideo(this)" 
+                             class="mx-auto w-16 h-16 rounded-2xl bg-white/10 hover:bg-[#D4AF77] hover:text-[#050A14] flex items-center justify-center text-4xl transition-all cursor-pointer">
+                            ▶
+                        </div>
+                        <div class="text-xs text-white/40 mt-8">1:42 / 3:15</div>
+                    </div>
+                    
+                    <!-- Overlay labels -->
+                    <div class="absolute top-6 left-6 bg-black/60 text-[10px] px-4 py-1 rounded-3xl flex items-center gap-x-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                        <span>CANLI DEMO</span>
+                    </div>
+                </div>
+                
+                <div class="text-xs mt-6 text-white/60">
+                    Bu 3 dakikalık video, uygulamanın ana özelliklerini ve Pomodoro tekniği ile nasıl birleştiğini gösteriyor.
+                </div>
+                
+                <div class="flex gap-x-4 mt-8">
+                    <button onclick="hideDemoModal()" 
+                            class="flex-1 py-5 border border-white/30 text-sm font-medium rounded-3xl">KAPAT</button>
+                    <button onclick="hideDemoModal();showToast('Demo başarıyla indirildi!')" 
+                            class="flex-1 py-5 bg-[#D4AF77] text-[#050A14] text-sm font-semibold rounded-3xl">TAM VERSİYONU İNDİR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" onclick="this.classList.add('opacity-0')" 
+         class="hidden fixed bottom-6 right-6 bg-[#111827] border border-[#D4AF77] text-[#D4AF77] text-sm px-5 h-12 rounded-3xl flex items-center shadow-2xl transition-opacity">
+    </div>
+
+    <script>
+        // Tailwind script run
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+        
+        // Smooth scroll
+        function smoothScrollTo(section) {
+            let el;
+            if (section === 'features') el = document.getElementById('features');
+            else if (section === 'benefits') el = document.getElementById('benefits');
+            else if (section === 'use-cases') el = document.getElementById('use-cases');
+            else if (section === 'testimonials') el = document.getElementById('testimonials');
+            else if (section === 'faq') el = document.getElementById('faq');
+            
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth" });
+            }
+            toggleMobileMenu(true);
+        }
+        
+        function toggleMobileMenu(forceClose) {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-button');
+            
+            if (forceClose || !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                icon.innerHTML = `<i class="fa-solid fa-bars"></i>`;
+            } else {
+                mobileMenu.classList.remove('hidden');
+                icon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+            }
+        }
+        
+        // Fake timer animation
+        let mockTimerInterval = null;
+        
+        function animateMockTimer() {
+            const timerEl = document.getElementById('mock-timer');
+            let seconds = 1500; // 25 minutes
+            let progressCircle = document.getElementById('mock-progress');
+            
+            if (mockTimerInterval) clearInterval(mockTimerInterval);
+            
+            mockTimerInterval = setInterval(() => {
+                seconds--;
+                const displayMin = Math.floor(seconds / 60);
+                const displaySec = seconds % 60;
+                timerEl.textContent = `${displayMin}:${displaySec < 10 ? '0' : ''}${displaySec}`;
+                
+                // Update progress
+                const totalSeconds = 1500;
+                const progress = ((totalSeconds - seconds) / totalSeconds) * 327;
+                progressCircle.setAttribute('stroke-dashoffset', 327 - progress);
+                
+                if (seconds <= 0) {
+                    clearInterval(mockTimerInterval);
+                    timerEl.textContent = "00:00";
+                    setTimeout(() => {
+                        timerEl.textContent = "25:00";
+                        progressCircle.setAttribute('stroke-dashoffset', '82');
+                    }, 1200);
+                }
+            }, 35);
+        }
+        
+        // Use case tabs
+        let currentUseCase = 0;
+        
+        const useCases = [
+            {
+                icon: "💼",
+                title: "Yöneticiler ve Girişimciler",
+                subtitle: "Zamanı en verimli şekilde kullanın",
+                list: [
+                    "• Toplantılar arasında odaklanma blokları",
+                    "• Ekip görev dağıtımı",
+                    "• Haftalık hedef ilerleme takibi"
+                ]
+            },
+            {
+                icon: "🎓",
+                title: "Öğrenciler ve Akademisyenler",
+                subtitle: "Daha hızlı ve verimli öğrenin",
+                list: [
+                    "• Konu bazlı çalışma seansları",
+                    "• Sınav haftası planlaması",
+                    "• Dikkat dağılmasını önleme"
+                ]
+            },
+            {
+                icon: "🎨",
+                title: "Yaratıcı Profesyoneller",
+                subtitle: "Yaratıcılığınızı besleyin",
+                list: [
+                    "• Yaratıcı akış modları",
+                    "• İlham verici ambient sesler",
+                    "• Proje ilerleme görselleştirmeleri"
+                ]
+            }
+        ];
+        
+        function selectUseCase(index) {
+            currentUseCase = index;
+            const useCase = useCases[index];
+            
+            document.getElementById('use-case-icon').innerHTML = useCase.icon;
+            document.getElementById('use-case-title').textContent = useCase.title;
+            document.getElementById('use-case-subtitle').textContent = useCase.subtitle;
+            
+            const listContainer = document.getElementById('use-case-list');
+            listContainer.innerHTML = '';
+            
+            useCase.list.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "flex items-center gap-x-3";
+                div.innerHTML = `
+                    <span class="text-emerald-400">↳</span>
+                    <span>${item}</span>
+                `;
+                listContainer.append(div);
+            });
+            
+            // Toggle active class
+            const tabs = document.querySelectorAll('.use-case-tab');
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.add('active-tab', 'text-[#D4AF77]');
+                } else {
+                    tab.classList.remove('active-tab', 'text-[#D4AF77]');
+                }
+            });
+        }
+        
+        // FAQ
+        const faqs = [
+            {
+                q: "Pomodoro tekniği nedir?",
+                a: "Pomodoro tekniği, 25 dakika odaklanıp 5 dakika mola vermeyi temel alan zaman yönetimi metodudur. PomoAgend bu yöntemi sofistike bir deneyimle sunar."
+            },
+            {
+                q: "Ücretsiz sürümde neler var?",
+                a: "Ücretsiz sürümde sınırsız pomodoro sayacı, temel istatistikler ve 3 farklı ambient ses seçeneği bulunmaktadır. Premium ile AI ve raporlama gibi özelliklere erişirsiniz."
+            },
+            {
+                q: "Verilerim güvende mi?",
+                a: "Evet. Tüm veriler uçtan uca şifrelenir ve Apple ile Google'ın en son güvenlik standartlarına uygun olarak saklanır."
+            },
+            {
+                q: "Çoklu cihaz desteği var mı?",
+                a: "Evet. iPhone, iPad, Android ve Web üzerinden hesabınıza bağlı olarak tüm cihazlarda senkronize çalışır."
+            }
+        ];
+        
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = '';
+            
+            faqs.forEach((faq, index) => {
+                const details = document.createElement('details');
+                details.className = `group border border-white/10 rounded-3xl px-8 py-6 mb-3 transition-all hover:border-[#D4AF77]/30`;
+                
+                details.innerHTML = `
+                    <summary class="faq-question flex justify-between items-center cursor-pointer list-none">
+                        <span class="font-medium">${faq.q}</span>
+                        <span class="text-3xl text-[#D4AF77] transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <div class="text-white/70 pt-6 text-[15px] leading-relaxed">
+                        ${faq.a}
+                    </div>
+                `;
+                container.appendChild(details);
+            });
+        }
+        
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            toast.style.opacity = '1';
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 2800);
+        }
+        
+        // Demo modal
+        function showDemoModal() {
+            document.getElementById('demo-modal').classList.remove('hidden');
+            document.getElementById('demo-modal').classList.add('flex');
+        }
+        
+        function hideDemoModal() {
+            const modal = document.getElementById('demo-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        function playFakeVideo(el) {
+            el.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <div class="w-5 h-5 border-2 border-white border-t-transparent animate-spin rounded-full"></div>
+                    <div class="text-xs text-white/70 mt-6">Video oynatılıyor...</div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                showToast("Demo videosu tamamlandı. Teşekkürler!");
+                hideDemoModal();
+            }, 1850);
+        }
+        
+        function fakeDownload(store) {
+            if (store === 'appstore') {
+                showToast("App Store sayfasına yönlendiriliyorsunuz...");
+            } else {
+                showToast("Google Play sayfasına yönlendiriliyorsunuz...");
+            }
+            
+            setTimeout(() => {
+                showToast("İndirme başladı. (Demo amaçlıdır)");
+            }, 1100);
+        }
+        
+        function completePurchase() {
+            hideDemoModal();
+            setTimeout(() => {
+                showToast("Ödeme simülasyonu tamamlandı. Premium üyelik aktif!");
+            }, 400);
+        }
+        
+        function subscribeNewsletter() {
+            const input = document.getElementById('newsletter-input');
+            if (input.value.trim() !== '') {
+                showToast("Bültenimize katıldınız. Teşekkürler!");
+                input.value = '';
+            } else {
+                showToast("Lütfen bir e-posta adresi girin.");
+            }
+        }
+        
+        // Progress bar
+        function initProgressBar() {
+            const progressBar = document.getElementById('progress-bar');
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercent = scrollTop / docHeight * 100;
+                progressBar.style.width = `${scrollPercent}%`;
+            });
+        }
+        
+        // Create floating particles in hero
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 65; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'hero-particle';
+                
+                const size = Math.random() * 6 + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 70 + 10}%`;
+                
+                particle.style.animationDuration = `${Math.random() * 26000 + 19000}ms`;
+                particle.style.animationDelay = `-${Math.random() * 15000}ms`;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                container.appendChild(particle);
+                
+                // Occasionally remove and recreate for infinite feel
+                setTimeout(() => {
+                    if (particle.parentNode) particle.parentNode.removeChild(particle);
+                }, 60000);
+            }
+        }
+        
+        // Keyboard shortcuts
+        function handleKeys(e) {
+            if (e.metaKey && e.key === "k") {
+                e.preventDefault();
+                showToast("⌘K Arama çubuğu (demo)");
+            }
+        }
+        
+        // Number counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target') || '42');
+                let count = 0;
+                const increment = Math.ceil(target / 35);
+                
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) {
+                        count = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = count;
+                }, 42);
+            });
+        }
+        
+        // Mobile responsiveness helper
+        function checkMobile() {
+            if (window.innerWidth < 640) {
+                // Additional mobile tweaks if needed
+            }
+        }
+        
+        // Main initialization
+        function initialize() {
+            initializeTailwind();
+            
+            // Render FAQ
+            renderFAQs();
+            
+            // Select first use case
+            setTimeout(() => {
+                selectUseCase(0);
+            }, 1200);
+            
+            // Create particles
+            createParticles();
+            
+            // Progress bar
+            initProgressBar();
+            
+            // Start mock timer automatically
+            setTimeout(() => {
+                animateMockTimer();
+            }, 2100);
+            
+            // Tailwind ready
+            console.log('%cPomoAgend Landing Page initialized successfully ✨', 'color:#D4AF77; font-family:monospace');
+            
+            // Keyboard listener
+            document.addEventListener('keydown', handleKeys);
+            
+            // Mobile menu button
+            const mobileBtn = document.getElementById('mobile-menu-button');
+            mobileBtn.addEventListener('click', () => toggleMobileMenu());
+            
+            // Click anywhere on mobile menu to close
+            const mobileMenuEl = document.getElementById('mobile-menu');
+            mobileMenuEl.addEventListener('click', function(e) {
+                if (e.target.tagName === "A") {
+                    toggleMobileMenu(true);
+                }
+            });
+            
+            // Make the daily target interactive
+            const dailyTarget = document.getElementById('daily-target');
+            let targetCount = 7;
+            dailyTarget.addEventListener('click', () => {
+                targetCount++;
+                if (targetCount > 13) targetCount = 4;
+                dailyTarget.style.transitionDuration = '400ms';
+                dailyTarget.textContent = targetCount;
+                
+                setTimeout(() => {
+                    dailyTarget.style.transitionDuration = '100ms';
+                }, 600);
+            });
+            
+            // Make all headings have a nice hover
+            const headings = document.querySelectorAll('.heading-font');
+            headings.forEach(h => {
+                h.addEventListener('mouseenter', () => {
+                    h.style.transitionDuration = '300ms';
+                    h.style.letterSpacing = '-0.04em';
+                });
+                h.addEventListener('mouseleave', () => {
+                    h.style.letterSpacing = '-0.025em';
+                });
+            });
+            
+            // Show a welcome toast after some time
+            setTimeout(() => {
+                if (Math.random() > 0.6) {
+                    showToast("Hoş geldiniz 👋");
+                }
+            }, 4200);
+            
+            // Make the page fully responsive
+            window.addEventListener('resize', checkMobile);
+            checkMobile();
+            
+            // Production ready message
+            console.log('%c✅ Premium SaaS landing page ready for PomoAgend', 'color:#E8D5B7; font-size:10px');
+        }
+        
+        // Boot app
+        window.onload = initialize;
+    </script>
+</body>
+</html>
